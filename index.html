@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Merry Christmas Yasmin 🎄</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0f1220;
+      --card: rgba(255, 255, 255, 0.08);
+      --text: #f5f5f7;
+      --soft: #f8c8dc;
+      --accent: #ffd6e8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(180deg, #0f1220, #1b1f3b);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    .snow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 60px 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 40px 30px;
+      margin-bottom: 40px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      animation: fadeIn 1.2s ease forwards;
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 2.8rem;
+      color: var(--accent);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      color: var(--soft);
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      opacity: 0.95;
+    }
+
+    .cute {
+      text-align: center;
+      font-size: 1.5rem;
+      margin-top: 20px;
+    }
+
+    .heart {
+      color: #ff9acb;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 60px;
+      font-size: 0.9rem;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+
+<body>
+
+<canvas class="snow"></canvas>
+
+<div class="container">
+
+  <div class="card">
+    <h1>Merry Christmas, Yasmin 🎄</h1>
+    <p style="text-align:center;">
+      This is for you.<br>
+      Slowly. Softly.<br>
+      Like falling snow.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>You 🌸</h2>
+    <p>
+      You are beautiful in a way that doesn’t ask for attention.
+      <br><br>
+      Like pastel skies. Like quiet anime scenes where nothing happens,
+      but everything is felt.
+      <br><br>
+      You’re gentle, but not fragile.
+      Soft, but never weak.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>University & Survival 🎓</h2>
+    <p>
+      I know this year wasn’t easy.
+      <br><br>
+      There were deadlines that felt heavier than they should,
+      nights where motivation disappeared,
+      moments where simply existing felt like an achievement.
+      <br><br>
+      But you survived all of it.
+      And that matters more than perfection ever could.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>How I See You 💭</h2>
+    <p>
+      You remind me of characters who carry the world quietly.
+      <br><br>
+      The ones who feel too much.
+      Who think too deeply.
+      Who keep going even when they’re tired of being strong.
+      <br><br>
+      That kind of person changes the world
+      without ever meaning to.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>This Is From Me ❤️</h2>
+    <p>
+      I made this because I wanted you to have something permanent.
+      <br><br>
+      Something that exists even on days when you doubt yourself.
+      Something that waits for you, no matter how heavy things feel.
+      <br><br>
+      You matter.
+      More than you realize.
+    </p>
+    <div class="cute">
+      <span class="heart">♥</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Final Thought 🎁</h2>
+    <p>
+      If the world ever makes you forget how special you are,
+      come back here.
+      <br><br>
+      Because once, at least once,
+      someone looked at you and thought:
+      <br><br>
+      <strong>“She is more than enough.”</strong>
+    </p>
+  </div>
+
+  <footer>
+    Made with love, just for you ❄️
+  </footer>
+
+</div>
+
+<script>
+  // Snow animation
+  const canvas = document.querySelector('.snow');
+  const ctx = canvas.getContext('2d');
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const snowflakes = [];
+
+  for (let i = 0; i < 120; i++) {
+    snowflakes.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 3 + 1,
+      d: Math.random() * 1 + 0.5
+    });
+  }
+
+  function drawSnow() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "rgba(255, 255, 255, 0.8)";
+    ctx.beginPath();
+    snowflakes.forEach(flake => {
+      ctx.moveTo(flake.x, flake.y);
+      ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
+    });
+    ctx.fill();
+    moveSnow();
+  }
+
+  function moveSnow() {
+    snowflakes.forEach(flake => {
+      flake.y += flake.d;
+      if (flake.y > canvas.height) {
+        flake.y = 0;
+        flake.x = Math.random() * canvas.width;
+      }
+    });
+  }
+
+  setInterval(drawSnow, 33);
+
+  window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+</script>
+
+</body>
+</html>
